@@ -183,7 +183,7 @@ def test_outside_rep_protocol_is_recorded_but_not_range_judged(db):
              date,movement,side,load_kg,reps,source)
            VALUES(?,?,?,?,?,'test')""",
         [(today(), "tibialis-raise", "left", 12, 7),
-         (today(), "calf-raise", "left", 83.4, 15)])
+         (today(), "calf-raise", "left", 70.5, 15)])
     con.commit()
     con.close()
     d = balance(db)

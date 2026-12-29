@@ -211,9 +211,9 @@ def test_quarterly_hevy_import_is_idempotent_and_revises_corrections(db, tmp_pat
 def test_quarterly_bodyweight_calf_uses_latest_measured_body_mass(db, tmp_path):
     seed(db, """INSERT INTO body_metrics(date,weight_kg,source)
                 VALUES(?,?,?)""",
-         [("2026-07-01", 84.0, "manual"),
-          ("2026-07-20", 83.4, "manual"),
-          ("2026-07-27", 82.9, "manual")])
+         [("2026-07-01", 71.0, "manual"),
+          ("2026-07-20", 70.5, "manual"),
+          ("2026-07-27", 70.0, "manual")])
     result = jout(run(db, "import-hevy-json",
                       write_json(tmp_path, "quarterly.json", QUARTERLY_LOWER)))
     assert result["quarterly_tests_inserted"] == 8
@@ -222,9 +222,9 @@ def test_quarterly_bodyweight_calf_uses_latest_measured_body_mass(db, tmp_path):
                        FROM fitness_tests WHERE movement='calf-raise'
                        ORDER BY side""")
     assert [(r["side"], r["load_kg"], r["reps"]) for r in calf] == [
-        ("left", 83.4, 15), ("right", 83.4, 14)]
+        ("left", 70.5, 15), ("right", 70.5, 14)]
     # Never use a future measurement; retain the exact provenance used.
-    assert all("bodyweight system load 83.4 kg (measured 2026-07-20)"
+    assert all("bodyweight system load 70.5 kg (measured 2026-07-20)"
                in r["equipment_note"] for r in calf)
     assert any(w["code"] == "outside_protocol_rep_range"
                and w["movement"] == "calf-raise"

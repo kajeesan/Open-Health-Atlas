@@ -292,7 +292,7 @@ def test_tested_ratio_outside_rep_protocol_is_not_range_flagged(db):
     run(db, "fitness-test-log", "tibialis-raise", "--side", "left",
         "--load", "12", "--reps", "7")
     run(db, "fitness-test-log", "calf-raise", "--side", "left",
-        "--load", "83.4", "--reps", "15")
+        "--load", "70.5", "--reps", "15")
     ankle = next(r for r in run(
         db, "strength-ratios", "--view", "tested")["rows"]
         if r["key"] == "ankle")
