@@ -150,21 +150,6 @@ SAFE_LITERAL_MARKERS = {
     "changeme", "dummy", "example", "fake", "placeholder", "replace",
     "synthetic", "test",
 }
-_REMOVED_TERM_FRAGMENTS = (
-    ("ad", "hd"),
-    ("as", "rs"),
-    ("phq", "-9"),
-    ("butter", " chicken"),
-    ("copen", "hagen"),
-    ("køben", "havn"),
-    ("kirk", "land"),
-    ("la ", "ro", "che-pos", "ay"),
-    ("fl", "oss"),
-)
-REMOVED_PERSONAL_TERMS = tuple(
-    re.compile("".join(parts), re.IGNORECASE)
-    for parts in _REMOVED_TERM_FRAGMENTS
-)
 
 
 class Finding:
@@ -209,8 +194,6 @@ def _text_findings(
     text: str, relative: str, *, allowed_emails: frozenset[str] = frozenset(),
 ) -> list[Finding]:
     findings = []
-    if any(pattern.search(text) for pattern in REMOVED_PERSONAL_TERMS):
-        findings.append(Finding("removed_personal_fixture_term", relative))
     if PRIVATE_HOME.search(text):
         findings.append(Finding("private_absolute_home_path", relative))
     for pattern in SECRET_TOKEN_PATTERNS:

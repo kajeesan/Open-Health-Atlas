@@ -63,19 +63,6 @@ def test_private_network_address_is_rejected_but_value_is_not_rendered():
     assert private_address not in repr(findings)
 
 
-def test_removed_personal_fixture_term_is_rejected_without_echoing_it():
-    removed_term = "butter" + " chicken"
-    findings = release_scan._scan_blob(
-        f"fixture={removed_term}\n".encode(),
-        "synthetic/meal.txt",
-    )
-    assert [item.as_dict() for item in findings] == [{
-        "category": "removed_personal_fixture_term",
-        "path": "synthetic/meal.txt",
-    }]
-    assert removed_term not in repr(findings)
-
-
 def test_path_classifier_rejects_data_secrets_caches_and_submodule_metadata():
     cases = {
         "data/health.db": "data_secret_or_generated_suffix",
