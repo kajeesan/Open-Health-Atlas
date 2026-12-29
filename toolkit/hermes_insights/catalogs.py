@@ -357,8 +357,7 @@ REHAB_CATALOG = {
 # lens may color joints, design rule 3), causes: cited candidates}. Each cause's
 # `tests` say what result of each discriminating self-test points TOWARD it
 # (expect); the opposite result points against. `drills` are cited first-line
-# loads. v1 seeds the user's known regions (knee/low-back/glute/hamstring/
-# shoulder); a region absent here logs pain fine but the loop says so.
+# loads. A region absent here logs pain fine but the loop says so.
 PAIN_CAUSE_MAP = {
     "anterior-knee": {
         "svg": ("knee",),   # joint region (FIGURE_NON_MUSCLE) — pain-lens colored

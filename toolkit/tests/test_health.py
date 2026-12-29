@@ -56,8 +56,8 @@ def write_hevy_csv(path, unit="kg", exercise="Front Squat", weight=100.0):
     wcol = "weight_kg" if unit == "kg" else "weight_lbs"
     path.write_text(
         HEVY_COLS.format(w=wcol) + "\n"
-        + f"fullbody Mandag,2026-07-01 10:00:00,2026-07-01 11:00:00,,{exercise},,,1,normal,{weight},8,,,\n"
-        + f"fullbody Mandag,2026-07-01 10:00:00,2026-07-01 11:00:00,,{exercise},,,2,normal,{weight},7,,,\n"
+        + f"Full body A,2026-07-01 10:00:00,2026-07-01 11:00:00,,{exercise},,,1,normal,{weight},8,,,\n"
+        + f"Full body A,2026-07-01 10:00:00,2026-07-01 11:00:00,,{exercise},,,2,normal,{weight},7,,,\n"
     )
 
 

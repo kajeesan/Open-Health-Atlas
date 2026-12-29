@@ -290,9 +290,9 @@ def test_tested_hip_side_gap_flag_still_applies(db):
 
 def test_tested_ratio_outside_rep_protocol_is_not_range_flagged(db):
     run(db, "fitness-test-log", "tibialis-raise", "--side", "left",
-        "--load", "12", "--reps", "7")
+        "--load", "10", "--reps", "8")
     run(db, "fitness-test-log", "calf-raise", "--side", "left",
-        "--load", "83.4", "--reps", "15")
+        "--load", "70.5", "--reps", "12")
     ankle = next(r for r in run(
         db, "strength-ratios", "--view", "tested")["rows"]
         if r["key"] == "ankle")
@@ -300,7 +300,7 @@ def test_tested_ratio_outside_rep_protocol_is_not_range_flagged(db):
     assert left["ratio"] > 0
     assert left["protocol_valid"] is False
     assert left["flag"] == "outside_protocol_range"
-    assert left["num_reps"] == 7 and left["den_reps"] == 15
+    assert left["num_reps"] == 8 and left["den_reps"] == 12
     assert ankle["band"] is None and ankle["ideal"] is None
 
 

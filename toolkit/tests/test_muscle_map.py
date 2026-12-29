@@ -232,13 +232,13 @@ def test_quarterly_unilateral_working_sets_land_one_per_side(db):
         """INSERT INTO hevy_sets(
              date,workout_title,start_time,exercise_title,set_index,set_type,source)
            VALUES(?,?,?,?,?,?,'hevy')""",
-        [(today(), "Quarterly Test 1 — Lower Body", "2026-07-26T10:00:00Z",
+        [(today(), "Quarterly Test 1 — Lower Body", "2026-03-15T12:00:00Z",
           title, 1, "warmup"),
-         (today(), "Quarterly Test 1 — Lower Body", "2026-07-26T10:00:00Z",
+         (today(), "Quarterly Test 1 — Lower Body", "2026-03-15T12:00:00Z",
           title, 2, "warmup"),
-         (today(), "Quarterly Test 1 — Lower Body", "2026-07-26T10:00:00Z",
+         (today(), "Quarterly Test 1 — Lower Body", "2026-03-15T12:00:00Z",
           title, 3, "normal"),
-         (today(), "Quarterly Test 1 — Lower Body", "2026-07-26T10:00:00Z",
+         (today(), "Quarterly Test 1 — Lower Body", "2026-03-15T12:00:00Z",
           title, 4, "normal")])
     con.execute(
         """INSERT INTO exercise_submuscles(

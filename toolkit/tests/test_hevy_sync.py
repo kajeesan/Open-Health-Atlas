@@ -127,31 +127,31 @@ QUARTERLY_LOWER = {"workouts": [{
     "id": "quarterly-w1",
     "title": "Quarterly Test 1 — Lower Body",
     "routine_id": "example-routine-lower",
-    "start_time": "2026-07-26T10:00:00Z",
-    "end_time": "2026-07-26T11:00:00Z",
+    "start_time": "2026-03-15T12:00:00Z",
+    "end_time": "2026-03-15T13:00:00Z",
     "exercises": [
         {"index": 0, "title": "Single Leg Extensions",
          "exercise_template_id": "example-template-leg-extension", "sets": [
-             {"index": 0, "type": "warmup", "weight_kg": 20, "reps": 8},
-             {"index": 1, "type": "warmup", "weight_kg": 35, "reps": 5},
-             {"index": 2, "type": "normal", "weight_kg": 50, "reps": 8},
-             {"index": 3, "type": "normal", "weight_kg": 50, "reps": 8},
+             {"index": 0, "type": "warmup", "weight_kg": 15, "reps": 10},
+             {"index": 1, "type": "warmup", "weight_kg": 30, "reps": 6},
+             {"index": 2, "type": "normal", "weight_kg": 40, "reps": 7},
+             {"index": 3, "type": "normal", "weight_kg": 40, "reps": 7},
          ]},
         {"index": 1, "title": "Seated Leg Curl (Machine)",
          "exercise_template_id": "example-template-leg-curl", "sets": [
-             {"index": 0, "type": "normal", "weight_kg": 25, "reps": 7},
-             {"index": 1, "type": "normal", "weight_kg": 25, "reps": 9},
+             {"index": 0, "type": "normal", "weight_kg": 20, "reps": 6},
+             {"index": 1, "type": "normal", "weight_kg": 20, "reps": 10},
          ]},
         {"index": 2, "title": "Single Leg Standing Calf Raise",
          "exercise_template_id": "example-template-calf-raise", "sets": [
-             {"index": 0, "type": "normal", "weight_kg": None, "reps": 15},
-             {"index": 1, "type": "normal", "weight_kg": None, "reps": 14},
+             {"index": 0, "type": "normal", "weight_kg": None, "reps": 12},
+             {"index": 1, "type": "normal", "weight_kg": None, "reps": 11},
          ]},
         {"index": 3, "title": "Quarterly Test — Single-Leg Balance (Eyes Closed)",
          "exercise_template_id": "example-template-balance",
          "sets": [
-             {"index": 0, "type": "normal", "duration_seconds": 26},
-             {"index": 1, "type": "normal", "duration_seconds": 14},
+             {"index": 0, "type": "normal", "duration_seconds": 20},
+             {"index": 1, "type": "normal", "duration_seconds": 18},
          ]},
     ],
 }]}
@@ -173,10 +173,10 @@ def test_quarterly_hevy_import_feeds_fitness_tests_honestly(db, tmp_path):
         ("balance-stand", "left"), ("balance-stand", "right"),
     ]
     # Warmups never consume left/right positions.
-    assert got[0]["load_kg"] == 50 and got[0]["reps"] == 8
-    assert got[1]["load_kg"] == 50 and got[1]["reps"] == 8
-    assert got[3]["reps"] == 9  # retained, but explicitly warned above
-    assert got[4]["seconds"] == 26 and got[5]["seconds"] == 14
+    assert got[0]["load_kg"] == 40 and got[0]["reps"] == 7
+    assert got[1]["load_kg"] == 40 and got[1]["reps"] == 7
+    assert got[3]["reps"] == 10  # retained, but explicitly warned above
+    assert got[4]["seconds"] == 20 and got[5]["seconds"] == 18
     # Missing calf load is incompatible with an e1RM strength test: no guess.
     assert not any(r["movement"] == "calf-raise" for r in got)
     assert all(r["source"].startswith("hevy-quarterly:quarterly-w1:")
@@ -193,7 +193,7 @@ def test_quarterly_hevy_import_is_idempotent_and_revises_corrections(db, tmp_pat
     assert len(rows(db, "SELECT * FROM fitness_tests")) == 6
 
     corrected = json.loads(json.dumps(QUARTERLY_LOWER))
-    corrected["workouts"][0]["exercises"][0]["sets"][2]["weight_kg"] = 52.5
+    corrected["workouts"][0]["exercises"][0]["sets"][2]["weight_kg"] = 42.5
     revised = jout(run(db, "import-hevy-json",
                        write_json(tmp_path, "corrected.json", corrected)))
     assert revised["quarterly_tests_inserted"] == 1
@@ -204,16 +204,16 @@ def test_quarterly_hevy_import_is_idempotent_and_revises_corrections(db, tmp_pat
                        ORDER BY id""")
     assert left[0]["voided"] == 1
     assert left[0]["void_reason"] == "superseded by corrected Hevy sync"
-    assert left[1]["load_kg"] == 52.5 and left[1]["voided"] == 0
+    assert left[1]["load_kg"] == 42.5 and left[1]["voided"] == 0
     assert left[1]["source"].endswith(":r2")
 
 
 def test_quarterly_bodyweight_calf_uses_latest_measured_body_mass(db, tmp_path):
     seed(db, """INSERT INTO body_metrics(date,weight_kg,source)
                 VALUES(?,?,?)""",
-         [("2026-07-01", 84.0, "manual"),
-          ("2026-07-20", 83.4, "manual"),
-          ("2026-07-27", 82.9, "manual")])
+         [("2026-02-15", 71.0, "manual"),
+          ("2026-03-08", 70.5, "manual"),
+          ("2026-03-16", 70.0, "manual")])
     result = jout(run(db, "import-hevy-json",
                       write_json(tmp_path, "quarterly.json", QUARTERLY_LOWER)))
     assert result["quarterly_tests_inserted"] == 8
@@ -222,9 +222,9 @@ def test_quarterly_bodyweight_calf_uses_latest_measured_body_mass(db, tmp_path):
                        FROM fitness_tests WHERE movement='calf-raise'
                        ORDER BY side""")
     assert [(r["side"], r["load_kg"], r["reps"]) for r in calf] == [
-        ("left", 83.4, 15), ("right", 83.4, 14)]
+        ("left", 70.5, 12), ("right", 70.5, 11)]
     # Never use a future measurement; retain the exact provenance used.
-    assert all("bodyweight system load 83.4 kg (measured 2026-07-20)"
+    assert all("bodyweight system load 70.5 kg (measured 2026-03-08)"
                in r["equipment_note"] for r in calf)
     assert any(w["code"] == "outside_protocol_rep_range"
                and w["movement"] == "calf-raise"
@@ -464,7 +464,7 @@ def test_quarterly_failure_restores_workouts_and_prior_observations(db, tmp_path
             WHEN NEW.movement='leg-curl' AND NEW.load_kg=30
             BEGIN SELECT RAISE(ABORT, 'fictional write failure'); END""")
     corrected = json.loads(json.dumps(QUARTERLY_LOWER))
-    corrected["workouts"][0]["exercises"][0]["sets"][2]["weight_kg"] = 52.5
+    corrected["workouts"][0]["exercises"][0]["sets"][2]["weight_kg"] = 42.5
     corrected["workouts"][0]["exercises"][1]["sets"][0]["weight_kg"] = 30
 
     result = run(db, "import-hevy-json",

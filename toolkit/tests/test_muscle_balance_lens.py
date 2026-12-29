@@ -182,8 +182,8 @@ def test_outside_rep_protocol_is_recorded_but_not_range_judged(db):
         """INSERT INTO fitness_tests(
              date,movement,side,load_kg,reps,source)
            VALUES(?,?,?,?,?,'test')""",
-        [(today(), "tibialis-raise", "left", 12, 7),
-         (today(), "calf-raise", "left", 83.4, 15)])
+        [(today(), "tibialis-raise", "left", 10, 8),
+         (today(), "calf-raise", "left", 70.5, 12)])
     con.commit()
     con.close()
     d = balance(db)

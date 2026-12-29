@@ -79,8 +79,8 @@ def test_exercises_rollup_matches_radar_math(db):
     from datetime import date, timedelta
     today = date.today().isoformat()
     seed(db,
-         hevy=[(today, "Hip Thrust (Barbell)", 1, "normal", 100, 8),
-               (today, "Hip Thrust (Barbell)", 2, "normal", 100, 8),
+         hevy=[(today, "Hip Thrust (Barbell)", 1, "normal", 90, 10),
+               (today, "Hip Thrust (Barbell)", 2, "normal", 90, 10),
                (today, "Hip Thrust (Barbell)", 3, "warmup", 40, 10),   # excluded
                (today, "Front Squat", 1, "normal", 80, 5)],
          muscles=[("Hip Thrust (Barbell)", "glutes", 1.0),
@@ -103,8 +103,8 @@ def test_subregions_compute_only_from_cited_rows(db):
     from datetime import date
     today = date.today().isoformat()
     seed(db,
-         hevy=[(today, "Hip Thrust (Barbell)", 1, "normal", 100, 8),
-               (today, "Hip Thrust (Barbell)", 2, "normal", 100, 8)],
+         hevy=[(today, "Hip Thrust (Barbell)", 1, "normal", 90, 10),
+               (today, "Hip Thrust (Barbell)", 2, "normal", 90, 10)],
          muscles=[("Hip Thrust (Barbell)", "glutes", 1.0)],
          submuscles=[("Hip Thrust (Barbell)", "Glutes", "glute max", 1.0, "TEST-CITE 2026"),
                      ("Hip Thrust (Barbell)", "Glutes", "glute med", 0.5, "TEST-CITE 2026")])
