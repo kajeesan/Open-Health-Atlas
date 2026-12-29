@@ -151,10 +151,6 @@ SAFE_LITERAL_MARKERS = {
     "synthetic", "test",
 }
 _REMOVED_TERM_FRAGMENTS = (
-    ("methyl", "phenidate"),
-    ("con", "certa"),
-    ("rita", "lin"),
-    ("medi", "kinet"),
     ("ad", "hd"),
     ("as", "rs"),
     ("phq", "-9"),
@@ -162,7 +158,6 @@ _REMOVED_TERM_FRAGMENTS = (
     ("copen", "hagen"),
     ("køben", "havn"),
     ("kirk", "land"),
-    ("minox", "idil"),
     ("la ", "ro", "che-pos", "ay"),
     ("fl", "oss"),
 )
